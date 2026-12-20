@@ -1,6 +1,6 @@
 # App Clone No Root — App Cloner By Kaguya
 
-Clone aplikasi Android apa saja **tanpa root**, langsung dari HP. Versi terbaru: **v1.5** (terkonfirmasi jalan di HP pembuatnya, termasuk clone aplikasi split APK seperti Quetta).
+Clone aplikasi Android apa saja **tanpa root**, langsung dari HP. Versi terbaru: **v1.5** (terkonfirmasi jalan di HP pembuatnya, termasuk clone aplikasi split APK seperti Musse & Quetta Browser ).
 
 ## Fitur
 

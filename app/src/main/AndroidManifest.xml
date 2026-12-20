@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="id.arul.appcloner"
+    android:versionCode="6"
+    android:versionName="1.5">
+
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28" />
+
+    <!-- Install clone: wajib untuk PackageInstaller di Android 8+. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Daftar semua aplikasi ter-install (targetSdk 28 tetap mendapat
+         visibilitas luas di Android 11+, tapi deklarasi ini menjaga
+         perilaku di perangkat baru; aplikasi tidak naik ke Play). -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <application
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="App Cloner By Kaguya"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".CloneSetupActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ClonesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <!-- FileProvider mandiri (tanpa AndroidX) untuk fallback install
+             ACTION_VIEW — lihat CloneFileProvider.java. Hanya melayani
+             file di getFilesDir()/clones/*.apk; exported + grantUriPermissions
+             supaya installer sistem bisa membaca URI yang diberikan. -->
+        <provider
+            android:name=".CloneFileProvider"
+            android:authorities="id.arul.appcloner.fileprovider"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

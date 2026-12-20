@@ -1,0 +1,7 @@
+keystore/
+*.keystore
+*.jks
+keystore-password.txt
+out/
+test-classes/
+*.apk
